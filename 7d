@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Patterns Learning Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background: rgba(71, 172, 254, 0.1);
+        }
+
+        .tab.active {
+            background: white;
+            color: #4facfe;
+            border-bottom-color: #4facfe;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .pattern-section {
+            display: none;
+        }
+
+        .pattern-section.active {
+            display: block;
+        }
+
+        .pattern-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #4facfe;
+        }
+
+        .pattern-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pattern-sequence {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .number-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .number-box:hover {
+            transform: scale(1.1);
+        }
+
+        .missing-box {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            cursor: pointer;
+            border: 2px dashed #ff6b6b;
+        }
+
+        .input-box {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #4facfe;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: white;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%);
+            color: #2d5a41;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .explanation {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .explanation h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-board h3 {
+            margin-bottom: 10px;
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: #4facfe;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .pattern-sequence {
+                justify-content: center;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔢 Number Patterns Portal</h1>
+            <p>Discover the magic of mathematical sequences!</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('arithmetic')">Arithmetic Patterns</button>
+            <button class="tab" onclick="showSection('geometric')">Geometric Patterns</button>
+            <button class="tab" onclick="showSection('special')">Special Patterns</button>
+            <button class="tab" onclick="showSection('challenge')">Challenge Mode</button>
+        </div>
+
+        <div class="content">
+            <div class="score-board">
+                <h3>Your Progress</h3>
+                <div>Correct Answers: <span id="score">0</span> | Total Attempts: <span id="attempts">0</span></div>
+            </div>
+
+            <!-- Arithmetic Patterns Section -->
+            <div id="arithmetic" class="pattern-section active">
+                <div class="pattern-card">
+                    <div class="pattern-title">
+                        ➕ Arithmetic Sequences
+                        <button class="btn btn-primary" onclick="generateArithmetic()">New Pattern</button>
+                    </div>
+                    <div id="arithmetic-pattern" class="pattern-sequence"></div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="checkArithmetic()">Check Answer</button>
+                        <button class="btn btn-warning" onclick="showArithmeticHint()">Show Hint</button>
+                    </div>
+                    <div id="arithmetic-feedback" class="feedback"></div>
+                    <div id="arithmetic-explanation" class="explanation" style="display: none;">
+                        <h4>How Arithmetic Patterns Work:</h4>
+                        <p>In arithmetic sequences, you add or subtract the same number each time. This number is called the "common difference".</p>
+                        <p><strong>Example:</strong> 2, 5, 8, 11, 14... (add 3 each time)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geometric Patterns Section -->
+            <div id="geometric" class="pattern-section">
+                <div class="pattern-card">
+                    <div class="pattern-title">
+                        ✖️ Geometric Sequences
+                        <button class="btn btn-primary" onclick="generateGeometric()">New Pattern</button>
+                    </div>
+                    <div id="geometric-pattern" class="pattern-sequence"></div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="checkGeometric()">Check Answer</button>
+                        <button class="btn btn-warning" onclick="showGeometricHint()">Show Hint</button>
+                    </div>
+                    <div id="geometric-feedback" class="feedback"></div>
+                    <div id="geometric-explanation" class="explanation" style="display: none;">
+                        <h4>How Geometric Patterns Work:</h4>
+                        <p>In geometric sequences, you multiply or divide by the same number each time. This number is called the "common ratio".</p>
+                        <p><strong>Example:</strong> 3, 6, 12, 24, 48... (multiply by 2 each time)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Patterns Section -->
+            <div id="special" class="pattern-section">
+                <div class="pattern-card">
+                    <div class="pattern-title">
+                        ⭐ Special Patterns
+                        <button class="btn btn-primary" onclick="generateSpecial()">New Pattern</button>
+                    </div>
+                    <div id="special-pattern" class="pattern-sequence"></div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="checkSpecial()">Check Answer</button>
+                        <button class="btn btn-warning" onclick="showSpecialHint()">Show Hint</button>
+                    </div>
+                    <div id="special-feedback" class="feedback"></div>
+                    <div id="special-explanation" class="explanation" style="display: none;">
+                        <h4>Special Pattern Types:</h4>
+                        <p><strong>Square Numbers:</strong> 1, 4, 9, 16, 25... (1², 2², 3², 4², 5²...)</p>
+                        <p><strong>Triangular Numbers:</strong> 1, 3, 6, 10, 15... (add consecutive numbers)</p>
+                        <p><strong>Fibonacci-like:</strong> Each number is the sum of the two previous numbers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge Mode Section -->
+            <div id="challenge" class="pattern-section">
+                <div class="pattern-card">
+                    <div class="pattern-title">
+                        🚀 Challenge Mode
+                        <button class="btn btn-primary" onclick="generateChallenge()">New Challenge</button>
+                    </div>
+                    <div id="challenge-pattern" class="pattern-sequence"></div>
+                    <div class="controls">
+                        <button class="btn btn-success" onclick="checkChallenge()">Check Answer</button>
+                        <button class="btn btn-warning" onclick="showChallengeHint()">Show Hint</button>
+                    </div>
+                    <div id="challenge-feedback" class="feedback"></div>
+                    <div id="challenge-explanation" class="explanation" style="display: none;">
+                        <h4>Mixed Patterns:</h4>
+                        <p>Challenge mode combines different pattern types and may have multiple missing numbers to test your pattern recognition skills!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPatterns = {};
+        let score = 0;
+        let attempts = 0;
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.pattern-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Hide all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Generate initial pattern for the section
+            switch(sectionName) {
+                case 'arithmetic': generateArithmetic(); break;
+                case 'geometric': generateGeometric(); break;
+                case 'special': generateSpecial(); break;
+                case 'challenge': generateChallenge(); break;
+            }
+        }
+
+        function generateArithmetic() {
+            const start = Math.floor(Math.random() * 20) + 1;
+            const diff = Math.floor(Math.random() * 10) + 1;
+            const sequence = [];
+            
+            for (let i = 0; i < 6; i++) {
+                sequence.push(start + i * diff);
+            }
+            
+            const missingIndex = Math.floor(Math.random() * 6);
+            const answer = sequence[missingIndex];
+            sequence[missingIndex] = null;
+            
+            currentPatterns.arithmetic = { sequence, answer, missingIndex, diff };
+            displayPattern('arithmetic-pattern', sequence);
+            hideExplanation('arithmetic-explanation');
+            hideFeedback('arithmetic-feedback');
+        }
+
+        function generateGeometric() {
+            const start = Math.floor(Math.random() * 5) + 1;
+            const ratio = [2, 3][Math.floor(Math.random() * 2)];
+            const sequence = [];
+            
+            for (let i = 0; i < 5; i++) {
+                sequence.push(start * Math.pow(ratio, i));
+            }
+            
+            const missingIndex = Math.floor(Math.random() * 5);
+            const answer = sequence[missingIndex];
+            sequence[missingIndex] = null;
+            
+            currentPatterns.geometric = { sequence, answer, missingIndex, ratio };
+            displayPattern('geometric-pattern', sequence);
+            hideExplanation('geometric-explanation');
+            hideFeedback('geometric-feedback');
+        }
+
+        function generateSpecial() {
+            const patternType = Math.floor(Math.random() * 3);
+            let sequence = [];
+            let answer, missingIndex;
+            
+            if (patternType === 0) { // Square numbers
+                for (let i = 1; i <= 6; i++) {
+                    sequence.push(i * i);
+                }
+                missingIndex = Math.floor(Math.random() * 6);
+                answer = sequence[missingIndex];
+                currentPatterns.special = { sequence, answer, missingIndex, type: 'squares' };
+            } else if (patternType === 1) { // Triangular numbers
+                sequence = [1, 3, 6, 10, 15, 21];
+                missingIndex = Math.floor(Math.random() * 6);
+                answer = sequence[missingIndex];
+                currentPatterns.special = { sequence, answer, missingIndex, type: 'triangular' };
+            } else { // Fibonacci-like
+                sequence = [1, 1, 2, 3, 5, 8];
+                missingIndex = Math.floor(Math.random() * 4) + 2; // Don't hide first two
+                answer = sequence[missingIndex];
+                currentPatterns.special = { sequence, answer, missingIndex, type: 'fibonacci' };
+            }
+            
+            sequence[missingIndex] = null;
+            displayPattern('special-pattern', sequence);
+            hideExplanation('special-explanation');
+            hideFeedback('special-feedback');
+        }
+
+        function generateChallenge() {
+            // Mix of different pattern types with multiple missing numbers
+            const patternType = Math.floor(Math.random() * 3);
+            let sequence = [];
+            let answers = [];
+            let missingIndices = [];
+            
+            if (patternType === 0) { // Arithmetic with 2 missing
+                const start = Math.floor(Math.random() * 10) + 1;
+                const diff = Math.floor(Math.random() * 8) + 2;
+                for (let i = 0; i < 7; i++) {
+                    sequence.push(start + i * diff);
+                }
+                missingIndices = [2, 5];
+            } else if (patternType === 1) { // Geometric with 2 missing
+                const start = Math.floor(Math.random() * 3) + 1;
+                const ratio = [2, 3][Math.floor(Math.random() * 2)];
+                for (let i = 0; i < 6; i++) {
+                    sequence.push(start * Math.pow(ratio, i));
+                }
+                missingIndices = [1, 4];
+            } else { // Mixed pattern
+                sequence = [2, 4, 8, 14, 22, 32, 44];  // Add consecutive even numbers
+                missingIndices = [3, 6];
+            }
+            
+            missingIndices.forEach(index => {
+                answers.push(sequence[index]);
+                sequence[index] = null;
+            });
+            
+            currentPatterns.challenge = { sequence, answers, missingIndices, type: patternType };
+            displayPattern('challenge-pattern', sequence);
+            hideExplanation('challenge-explanation');
+            hideFeedback('challenge-feedback');
+        }
+
+        function displayPattern(containerId, sequence) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            sequence.forEach((num, index) => {
+                if (num === null) {
+                    const input = document.createElement('input');
+                    input.className = 'input-box';
+                    input.type = 'number';
+                    input.dataset.index = index;
+                    container.appendChild(input);
+                } else {
+                    const box = document.createElement('div');
+                    box.className = 'number-box';
+                    box.textContent = num;
+                    container.appendChild(box);
+                }
+                
+                if (index < sequence.length - 1) {
+                    const arrow = document.createElement('span');
+                    arrow.className = 'arrow';
+                    arrow.textContent = '→';
+                    container.appendChild(arrow);
+                }
+            });
+        }
+
+        function checkArithmetic() {
+            const input = document.querySelector('#arithmetic-pattern input');
+            const userAnswer = parseInt(input.value);
+            const correctAnswer = currentPatterns.arithmetic.answer;
+            
+            attempts++;
+            updateScore();
+            
+            if (userAnswer === correctAnswer) {
+                score++;
+                showFeedback('arithmetic-feedback', 'Excellent! You found the missing number!', 'success');
+                showExplanation('arithmetic-explanation');
+            } else {
+                showFeedback('arithmetic-feedback', `Not quite right. The answer is ${correctAnswer}. Try to find the pattern!`, 'error');
+            }
+        }
+
+        function checkGeometric() {
+            const input = document.querySelector('#geometric-pattern input');
+            const userAnswer = parseInt(input.value);
+            const correctAnswer = currentPatterns.geometric.answer;
+            
+            attempts++;
+            updateScore();
+            
+            if (userAnswer === correctAnswer) {
+                score++;
+                showFeedback('geometric-feedback', 'Amazing! You solved the geometric pattern!', 'success');
+                showExplanation('geometric-explanation');
+            } else {
+                showFeedback('geometric-feedback', `Not quite right. The answer is ${correctAnswer}. Look for the multiplication pattern!`, 'error');
+            }
+        }
+
+        function checkSpecial() {
+            const input = document.querySelector('#special-pattern input');
+            const userAnswer = parseInt(input.value);
+            const correctAnswer = currentPatterns.special.answer;
+            
+            attempts++;
+            updateScore();
+            
+            if (userAnswer === correctAnswer) {
+                score++;
+                showFeedback('special-feedback', 'Fantastic! You recognized the special pattern!', 'success');
+                showExplanation('special-explanation');
+            } else {
+                showFeedback('special-feedback', `Not quite right. The answer is ${correctAnswer}. These are special number sequences!`, 'error');
+            }
+        }
+
+        function checkChallenge() {
+            const inputs = document.querySelectorAll('#challenge-pattern input');
+            const userAnswers = Array.from(inputs).map(input => parseInt(input.value));
+            const correctAnswers = currentPatterns.challenge.answers;
+            
+            attempts++;
+            updateScore();
+            
+            let correct = true;
+            for (let i = 0; i < userAnswers.length; i++) {
+                if (userAnswers[i] !== correctAnswers[i]) {
+                    correct = false;
+                    break;
+                }
+            }
+            
+            if (correct) {
+                score++;
+                showFeedback('challenge-feedback', 'Outstanding! You mastered the challenge pattern!', 'success');
+                showExplanation('challenge-explanation');
+            } else {
+                showFeedback('challenge-feedback', `Keep trying! The answers are: ${correctAnswers.join(', ')}`, 'error');
+            }
+        }
+
+        function showArithmeticHint() {
+            const diff = currentPatterns.arithmetic.diff;
+            showFeedback('arithmetic-feedback', `Hint: Each number increases by ${diff}. What would come next?`, 'success');
+        }
+
+        function showGeometricHint() {
+            const ratio = currentPatterns.geometric.ratio;
+            showFeedback('geometric-feedback', `Hint: Each number is multiplied by ${ratio}. Try multiplying!`, 'success');
+        }
+
+        function showSpecialHint() {
+            const type = currentPatterns.special.type;
+            let hint = '';
+            if (type === 'squares') hint = 'Hint: These are perfect squares (1×1, 2×2, 3×3...)';
+            else if (type === 'triangular') hint = 'Hint: Add consecutive numbers (1, 1+2, 1+2+3...)';
+            else hint = 'Hint: Each number is the sum of the two before it';
+            
+            showFeedback('special-feedback', hint, 'success');
+        }
+
+        function showChallengeHint() {
+            showFeedback('challenge-feedback', 'Hint: Look carefully at how each number relates to the previous ones. Multiple patterns might be at work!', 'success');
+        }
+
+        function showFeedback(elementId, message, type) {
+            const feedback = document.getElementById(elementId);
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+        }
+
+        function hideFeedback(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        function showExplanation(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+
+        function hideExplanation(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('attempts').textContent = attempts;
+        }
+
+        // Initialize with arithmetic pattern
+        generateArithmetic();
+    </script>
+</body>
+</html>
